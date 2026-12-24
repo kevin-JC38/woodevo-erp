@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1F3D33" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="WoodEvo ERP" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>WoodEvo ERP</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #F6F3EC;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+    }
+    #app-frame {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #F6F3EC;
+    }
+    #splash {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: #F6F3EC;
+      color: #1C1917;
+      transition: opacity 220ms ease;
+    }
+    #splash.hide { opacity: 0; pointer-events: none; }
+    .logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: #1F3D33;
+      color: #FFFFFF;
+      border: 2px solid #1C1917;
+      box-shadow: 3px 3px 0 #1C1917;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 24px;
+    }
+    .title { font-size: 15px; font-weight: 700; letter-spacing: 0.02em; }
+    .sub { font-size: 12px; color: #78716C; }
+  </style>
+</head>
+<body>
+  <div id="splash">
+    <div class="logo">W</div>
+    <div class="title">WoodEvo ERP</div>
+    <div class="sub">正在连接运营中心…</div>
+  </div>
+
+  <!-- 替换为你的 GAS 正式部署链接（以 /exec 结尾） -->
+  <iframe
+    id="app-frame"
+    src="https://script.google.com/macros/s/AKfycbw7xb9MlXqh7dD0baKPsCCg-jLrMZQQ5s6xUBmrCWZDA3zUQSz0Y38klONx8AjbKMA5xg/exec"
+    allow="clipboard-read; clipboard-write"
+    title="WoodEvo ERP"
+  ></iframe>
+
+  <script>
+    const frame = document.getElementById('app-frame');
+    const splash = document.getElementById('splash');
+    const hideSplash = () => splash.classList.add('hide');
+
+    frame.addEventListener('load', () => setTimeout(hideSplash, 250));
+    setTimeout(hideSplash, 6000); // 兜底防卡死
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
